@@ -1,26 +1,124 @@
 {
   "note": "Other products are anonymised as Provider A to E, exactly as on seereal.email/benchmark. Only totals are published, never their per-domain answers. Provider D appears only in Test 2 (29 Nov). Provider E is an open-source list on GitHub and was run locally.",
   "test1_public_lists_2026_11_30": {
-    "throwaway_caught": {"A": "246/249", "B": "138/249", "C": "68/249", "E": "20/250"},
-    "real_websites_blocked": {"A": "0/229", "B": "0/229", "C": "0/229", "E": "0/230"},
-    "privacy_relays_blocked": {"A": "4/19", "B": "3/19", "C": "3/19", "E": "16/20"},
-    "median_ms": {"A": 245, "B": 323, "C": "328 (50-call sample)"},
-    "p95_ms": {"A": 323, "B": 949, "C": "513 (50-call sample)"}
+    "throwaway_caught": {
+      "A": "246/249",
+      "B": "138/249",
+      "C": "68/249",
+      "E": "20/250"
+    },
+    "real_websites_blocked": {
+      "A": "0/229",
+      "B": "0/229",
+      "C": "0/229",
+      "E": "0/230"
+    },
+    "privacy_relays_blocked": {
+      "A": "4/19",
+      "B": "3/19",
+      "C": "3/19",
+      "E": "16/20"
+    },
+    "median_ms": {
+      "A": 245,
+      "B": 323,
+      "C": "328 (50-call sample)"
+    },
+    "p95_ms": {
+      "A": 323,
+      "B": 949,
+      "C": "513 (50-call sample)"
+    }
   },
   "test2_fresh_domains_2026_11_30": {
-    "throwaway_caught": {"B": "88/220", "C": "56/220", "E": "37/218"},
-    "not_on_any_list_caught": {"B": "1/60", "C": "0/60", "E": "1/58"},
-    "real_domains_blocked": {"B": "8/260", "C": "0/260", "E": "0/260"},
-    "privacy_relays_blocked": {"B": "3/20", "C": "3/20", "E": "16/20"},
-    "median_ms": {"B": 353, "C": "317 (50-call sample)"},
-    "p95_ms": {"B": 812, "C": "446 (50-call sample)"}
+    "throwaway_caught": {
+      "B": "88/220",
+      "C": "56/220",
+      "E": "37/218"
+    },
+    "not_on_any_list_caught": {
+      "B": "1/60",
+      "C": "0/60",
+      "E": "1/58"
+    },
+    "real_domains_blocked": {
+      "B": "8/260",
+      "C": "0/260",
+      "E": "0/260"
+    },
+    "privacy_relays_blocked": {
+      "B": "3/20",
+      "C": "3/20",
+      "E": "16/20"
+    },
+    "median_ms": {
+      "B": 353,
+      "C": "317 (50-call sample)"
+    },
+    "p95_ms": {
+      "B": 812,
+      "C": "446 (50-call sample)"
+    }
   },
   "test2_fresh_domains_2026_11_29": {
-    "throwaway_caught": {"D": "176/218"},
-    "not_on_any_list_caught": {"D": "36/58"},
-    "real_domains_blocked": {"D": "2/260"},
-    "privacy_relays_blocked": {"D": "5/20"},
-    "median_ms": {"D": 266},
-    "p95_ms": {"D": 571}
+    "throwaway_caught": {
+      "D": "176/218"
+    },
+    "not_on_any_list_caught": {
+      "D": "36/58"
+    },
+    "real_domains_blocked": {
+      "D": "2/260"
+    },
+    "privacy_relays_blocked": {
+      "D": "5/20"
+    },
+    "median_ms": {
+      "D": 266
+    },
+    "p95_ms": {
+      "D": 571
+    }
+  },
+  "test3_live_2026_12_08": {
+    "note": "Each product scored on the domains it answered. Provider A's free endpoint stopped answering after about 500 calls, so its relay, Tranco, Cloudflare and webmail rows were not measured. Providers B and D could not be measured this time (no credits left / daily quota used up).",
+    "new_not_on_any_list_caught": {
+      "A": "3/100",
+      "C": "59/100",
+      "E": "0/100"
+    },
+    "newly_listed_caught": {
+      "A": "73/183",
+      "C": "3/183",
+      "E": "3/183"
+    },
+    "all_throwaway_caught": {
+      "A": "76/283",
+      "C": "62/283",
+      "E": "3/283"
+    },
+    "real_domains_flagged": {
+      "A": "3/218",
+      "C": "0/500",
+      "E": "0/500"
+    },
+    "privacy_relays_flagged": {
+      "A": "not measured",
+      "C": "3/20",
+      "E": "16/20"
+    },
+    "real_cloudflare_routing_flagged": {
+      "A": "not measured",
+      "C": "0/40",
+      "E": "0/40"
+    },
+    "median_ms": {
+      "A": 225,
+      "C": "334 (50-call sample)"
+    },
+    "p95_ms": {
+      "A": 297,
+      "C": "673 (50-call sample)"
+    }
   }
 }

@@ -11,6 +11,7 @@ We don't publish other products' answers per domain, only the anonymised totals 
 | [2026-11-30-test1-public-lists](2026-11-30-test1-public-lists) | 30 Nov 2026 | **Test 1** on the benchmark page. 250 throwaway domains that other people added to two public GitHub lists (disposable-email-domains and FakeFilter) in the weeks before, 230 random websites with a mail server (Tranco rank 1,000 to 200,000), 20 privacy relays. |
 | [2026-11-30-test2-fresh-domains](2026-11-30-test2-fresh-domains) | 29 and 30 Nov 2026 | **Test 2**. 220 throwaway domains from our own crawler, 60 of them on no list at all (ours included), plus 260 real domains (businesses, universities, ISP mail, webmail, custom forwarding) and 20 privacy relays. |
 | [2026-12-07-origin-check-ab](2026-12-07-origin-check-ab) | 7 Dec 2026 | A/B test of the check that looks at the website behind a domain's mail server. Same engine, check on and off. |
+| [2026-12-08-live](2026-12-08-live) | 8 Dec 2026 | **Test 3**. 100 new temp-mail domains on no public list, 183 domains newly added to the two big public lists since 24 Nov, 500 real domains (40 of them on Cloudflare Email Routing) and 20 relays. |
 
 Test 2's throwaway domains come from our own crawler, which favours us on the whole set. The fair rows are the 60 domains on no list and all of Test 1.
 
@@ -48,6 +49,17 @@ To compare another product, put its answers in a CSV with `domain,blocked` and r
 ```
 python score.py 2026-11-30-test2-fresh-domains/results.csv theirs.csv
 ```
+
+## Test 3, 8 December
+
+`2026-12-08-live/results.csv` has one row per domain. Labels were frozen before the first call (`dataset.json` SHA-256 `2af7647c…`).
+
+- `seereal_action`, `seereal_verdict`, `seereal_is_disposable`: the live API's answer.
+- `seereal_first_contact_verdict`, `seereal_first_contact_is_disposable`: only for `fresh_unlisted`. Our crawler had found these domains, so the live API knows them (100 of 100). To measure a real first contact, a local engine of the same version had every one of them removed from its catalog, crawler feed and learned data. **These first-contact answers are the numbers on the website (94 of 100).**
+- About 70 of the 100 are subdomains of a few dynamic-DNS zones, so a handful of operators shape this number.
+- `speed.csv`: the speed run on 500 domains the API had not seen that day, after a gateway fix on the same evening. The detection run itself waited up to 2.4 s per call for a lookup the fix removed. Domains we know: median 84 ms. Real domains seen for the first time: median 1,164 ms, because the engine waits for its website and mail-server checks.
+
+Not measured this time: Provider B (no credits left), Provider D (daily quota used up) and part of Provider A (its free endpoint stopped answering after about 500 calls). Each product is scored on the domains it answered.
 
 ## Origin check A/B
 
