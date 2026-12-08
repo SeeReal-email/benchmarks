@@ -1,0 +1,69 @@
+# SeeReal benchmarks: data and scripts
+
+Every number on [seereal.email/benchmark](https://seereal.email/benchmark) comes from the runs in this repo, and so does the A/B test in our post [about mail server homepages](https://seereal.email/en/blog/mail-server-homepage). You get the domains, the labels we froze before calling anything, and SeeReal's own answer for every domain, so you can recount everything yourself or rerun it against the live API.
+
+We don't publish other products' answers per domain, only the anonymised totals that are also on the website ([totals-other-products.json](totals-other-products.json)). Some of their terms don't allow more, and a per-domain list would give away who is who. If you want to compare a product, run it on the same domains yourself and use `score.py`.
+
+## The runs
+
+| Folder | Date | What it tests |
+|---|---|---|
+| [2026-11-30-test1-public-lists](2026-11-30-test1-public-lists) | 30 Nov 2026 | **Test 1** on the benchmark page. 250 throwaway domains that other people added to two public GitHub lists (disposable-email-domains and FakeFilter) in the weeks before, 230 random websites with a mail server (Tranco rank 1,000 to 200,000), 20 privacy relays. |
+| [2026-11-30-test2-fresh-domains](2026-11-30-test2-fresh-domains) | 29 and 30 Nov 2026 | **Test 2**. 220 throwaway domains from our own crawler, 60 of them on no list at all (ours included), plus 260 real domains (businesses, universities, ISP mail, webmail, custom forwarding) and 20 privacy relays. |
+| [2026-12-07-origin-check-ab](2026-12-07-origin-check-ab) | 7 Dec 2026 | A/B test of the check that looks at the website behind a domain's mail server. Same engine, check on and off. |
+
+Test 2's throwaway domains come from our own crawler, which favours us on the whole set. The fair rows are the 60 domains on no list and all of Test 1.
+
+## Columns
+
+`results.csv` in the two November folders:
+
+- `domain`, `group`, `label` (`disposable`, `legit` or `relay`). Labels were frozen before the first call and never changed after seeing a result.
+- `scored`: 1 if every product in that run answered this domain. Only those rows are counted, for SeeReal too, so all products are scored on the same set. Test 1 has 497 scored rows, Test 2 has 500.
+- `seereal_action`: `block`, `review` or `allow`, what the live API returned. `seereal_verdict` is the verdict code, `seereal_is_disposable` is true when SeeReal called it a throwaway domain (as opposed to blocking it because it can't receive mail).
+- `seereal_ms`: round trip in milliseconds from one machine in Germany, one request per domain.
+
+`seereal-previous-build-2026-11-29.csv` holds the previous SeeReal build on the same Test 2 domains a day earlier. It is the run we compared against Provider D (two timeouts there, so 58 unlisted domains instead of 60).
+
+## Recount it
+
+```
+python score.py 2026-11-30-test2-fresh-domains/results.csv
+```
+
+That prints the same numbers as the website: 207 of 220 throwaway domains, 47 of 60 on no list, 0 of 20 relays.
+
+Two real domains in Test 2 were blocked. `30minutesmail.com` is a temp-mail service that ended up in an older control set of real domains. We noticed after freezing and kept the label, so it counts against us. `flashmail.net` had no mail server during the test, so the block was for "can't receive mail", not for being throwaway. That's why the website shows 1 under "real blocked".
+
+## Rerun it
+
+```
+SEEREAL_API_KEY=sr_... python check.py 2026-11-30-test2-fresh-domains/results.csv > mine.csv
+```
+
+`check.py` sends domains only, no addresses. A free key from [seereal.email/get-key](https://seereal.email/get-key) has 1,000 checks. The results will drift a little: temp-mail domains die, get listed, or move to other mail servers. Every run here is dated for that reason.
+
+To compare another product, put its answers in a CSV with `domain,blocked` and run:
+
+```
+python score.py 2026-11-30-test2-fresh-domains/results.csv theirs.csv
+```
+
+## Origin check A/B
+
+`2026-12-07-origin-check-ab/results.csv` has one row per domain with the verdict with the new check (`verdict_with_check`) and without it (`verdict_without_check`). Both engines ran locally with the same data, minus every test domain. Sets:
+
+- `new_crawler`: 170 domains our crawler first saw on or after 3 Dec, not in the engine's list
+- `unknown_ops`: 29 domains from temp-mail sites we did not watch
+- `holdout`: 60 catalog domains we hid from the engine
+- `real`: 250 real domains
+
+On `unknown_ops`, 8 of 29 were blocked with the check and 3 without. Counting only the 23 that were live (`live` = 1: the domain exists and has a mail server), it's 7 against 2. That's the 2 → 7 in the blog post. On `real`, nothing changed: 0 blocks either way. It's a small sample, so read it as a direction.
+
+## Corrections
+
+Found a mislabelled domain or a number that doesn't add up? Open an issue or write to silas@seereal.email. We fix it and note it here.
+
+## License
+
+Data: CC BY 4.0. Scripts: MIT. Use it however you like, just say where it's from.
